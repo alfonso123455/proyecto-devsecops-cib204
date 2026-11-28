@@ -72,7 +72,7 @@ app.post('/descifrar', requiereAuth, (req, res) => {
 });
 
 // Demostracion de INYECCION SQL (CWE-89).
-app.get('/buscar', (req, res) => {
+app.get('/buscar', requiereAuth, (req, res) => {
   const nombre = req.query.nombre || '';
   db.buscarBitacora(nombre, (err, data) => {
     res.json(data);
