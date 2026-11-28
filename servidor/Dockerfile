@@ -1,14 +1,12 @@
-FROM node:20-slim AS build
+FROM node:20-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev
 COPY *.js ./
-FROM node:20-slim
-WORKDIR /app
-RUN useradd --system --no-create-home appuser
-COPY --from=build /app /app
-RUN chown -R appuser:appuser /app
-USER appuser
-EXPOSE 3000
 
-CMD ["node","servidor.js"]
+FROM gcr.io/distroless/nodejs20-debian12
+WORKDIR /app
+COPY --from=build /app /app
+USER nonroot
+EXPOSE 3000
+CMD ["servidor.js"]

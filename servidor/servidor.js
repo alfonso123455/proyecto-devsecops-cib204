@@ -47,7 +47,7 @@ app.get('/llave', (req, res) => {
   res.json({ llavePublica: llaves.publicKey });
 });
 
-app.post('/cifrar', requiereAuth (req, res) => {
+app.post('/cifrar', requiereAuth, (req, res) => {
   const texto = req.body?.texto;
 
   if (typeof texto !== 'string' || texto.trim().length === 0) {
@@ -66,7 +66,7 @@ app.post('/cifrar', requiereAuth (req, res) => {
   }
 });
 
-app.post('/descifrar', requiereAuth (req, res) => {
+app.post('/descifrar', requiereAuth, (req, res) => {
   const cifradoTxt = req.body?.cifrado;
 
   if (typeof cifradoTxt !== 'string' || cifradoTxt.trim().length === 0) {
@@ -86,7 +86,7 @@ app.post('/descifrar', requiereAuth (req, res) => {
 });
 
 // Demostracion de INYECCION SQL (CWE-89).
-app.get('/buscar', requiereAuth (req, res) => {
+app.get('/buscar', requiereAuth, (req, res) => {
   const nombre = req.query.nombre || '';
 
   db.buscarBitacora(nombre, (err, data) => {
