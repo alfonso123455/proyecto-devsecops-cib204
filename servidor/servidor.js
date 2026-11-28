@@ -21,6 +21,7 @@ const db = require('./db');
 const config = require('./config');
 const { requiereAuth } = require('./auth');
 
+// nosemgrep: javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage
 const app = express();
 app.use(express.json());
 

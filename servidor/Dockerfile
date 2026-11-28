@@ -15,4 +15,3 @@ USER appuser
 EXPOSE 3000
 
 CMD ["node", "servidor.js"]
-
