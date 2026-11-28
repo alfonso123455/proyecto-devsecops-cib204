@@ -7,9 +7,10 @@ services:
     extra_hosts:
       - "keycloak:172.18.0.1"
     environment:
-      # El control de acceso arranca APAGADO (rama insegura). Se activa en la
-      # Seccion de IAM poniendo AUTH_ENABLED=true.
-      - AUTH_ENABLED=${AUTH_ENABLED:-false}
+      - AUTH_ENABLED=true
       - KEYCLOAK_URL=http://keycloak:8080
+      - KEYCLOAK_ISSUER_URL=https://${CODESPACE_NAME}-8080.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}
       - KEYCLOAK_REALM=appmovil
     restart: unless-stopped
+
+
