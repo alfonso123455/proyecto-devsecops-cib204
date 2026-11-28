@@ -26,8 +26,16 @@ const config = {
   // Parametros de Keycloak (IAM)
   KEYCLOAK_URL: process.env.KEYCLOAK_URL || 'http://localhost:8080',
   KEYCLOAK_REALM: process.env.KEYCLOAK_REALM || 'appmovil',
+    // Parametros de Keycloak (IAM)
+  KEYCLOAK_URL: process.env.KEYCLOAK_URL || 'http://localhost:8080',
+  KEYCLOAK_ISSUER_URL: process.env.KEYCLOAK_ISSUER_URL || process.env.KEYCLOAK_URL || 'http://localhost:8080',
+  KEYCLOAK_REALM: process.env.KEYCLOAK_REALM || 'appmovil',
+
+
 
   PUERTO: process.env.PORT || 3000,
 };
 
+
 module.exports = config;
+
